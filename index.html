@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QGIS Training Poster</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .poster {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        .header {
+            background: linear-gradient(135deg, #2E8B57 0%, #228B22 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-content { position: relative; z-index: 2; }
+        .company-name { font-size: 1.2em; font-weight: 500; margin-bottom: 15px; opacity: 0.9; }
+        .main-title { font-size: 2.5em; font-weight: 800; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .subtitle { font-size: 1.3em; font-weight: 400; opacity: 0.95; }
+        .key-info {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .info-item {
+            display: flex; align-items: center; gap: 12px; padding: 15px;
+            background: white; border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease;
+        }
+        .info-item:hover { transform: translateY(-2px); }
+        .info-icon {
+            font-size: 1.5em; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            color: white; border-radius: 10px; flex-shrink: 0;
+        }
+        .info-text { font-weight: 600; color: #333; font-size: 0.95em; }
+        .content { padding: 30px; }
+        .section {
+            margin-bottom: 30px; background: #f8f9fa; border-radius: 15px;
+            padding: 25px; border-left: 5px solid #2E8B57;
+        }
+        .section-title {
+            font-size: 1.4em; font-weight: 700; color: #2E8B57;
+            margin-bottom: 20px; text-align: center; text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .curriculum-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px; margin-bottom: 30px;
+        }
+        .curriculum-block {
+            background: white; border-radius: 12px; padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        .curriculum-block:hover { border-color: #2E8B57; transform: translateY(-3px); }
+        .curriculum-header {
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            color: white; padding: 15px; border-radius: 8px;
+            margin-bottom: 15px; text-align: center; font-weight: 700; font-size: 1.1em;
+        }
+        .day-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .day-item:last-child { border-bottom: none; }
+        .day-number { background: #2E8B57; color: white; padding: 4px 8px; border-radius: 6px; font-size: 0.8em; font-weight: 600; min-width: 60px; text-align: center; flex-shrink: 0; }
+        .day-content { flex: 1; font-size: 0.9em; line-height: 1.4; }
+        .day-date { font-weight: 600; color: #333; }
+        .day-topic { color: #666; margin-top: 2px; }
+        .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .resource-item { display: flex; align-items: center; gap: 10px; padding: 12px; background: white; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .checkmark { color: #28a745; font-size: 1.2em; font-weight: bold; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px; }
+        .price-card {
+            background: white; border-radius: 15px; padding: 25px; text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 3px solid transparent;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .price-card:hover { border-color: #2E8B57; transform: translateY(-5px); }
+        .price-card.featured { border-color: #2E8B57; background: linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%); }
+        .price-card.featured::before {
+            content: '🌟 POPULAR'; position: absolute; top: 15px; right: -30px;
+            background: #2E8B57; color: white; padding: 5px 40px; font-size: 0.8em;
+            font-weight: 700; transform: rotate(45deg);
+        }
+        .price-title { font-size: 1.2em; font-weight: 700; color: #333; margin-bottom: 15px; }
+        .price-amount { font-size: 2em; font-weight: 800; color: #2E8B57; margin-bottom: 5px; }
+        .price-original { text-decoration: line-through; color: #999; font-size: 0.9em; margin-bottom: 10px; }
+        .early-bird {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white;
+            padding: 15px; border-radius: 12px; text-align: center; margin: 20px 0;
+            font-weight: 600; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+        .registration {
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            color: white; padding: 30px; text-align: center; border-radius: 15px; margin-top: 20px;
+        }
+        .registration h3 { font-size: 1.5em; margin-bottom: 20px; }
+        .contact-info { display: flex; justify-content: center; align-items: center; gap: 30px; flex-wrap: wrap; margin-top: 20px; }
+        .contact-item { display: flex; align-items: center; gap: 10px; font-size: 1.1em; font-weight: 500; }
+        .qr-placeholder {
+            width: 100px; height: 100px; background: white; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; color: #2E8B57;
+            font-weight: bold; margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <div class="header">
+            <div class="header-content">
+                <div class="company-name">🌍 Canopy Geospatial Solutions presents</div>
+                <h1 class="main-title">Skill-Up: QGIS Training</h1>
+                <div class="subtitle">(Basics to Advanced)</div>
+            </div>
+        </div>
+        
+        <div class="key-info">
+            <div class="info-item"><div class="info-icon">📅</div><div class="info-text">15-Day Online<br>Hands-on Masterclass</div></div>
+            <div class="info-item"><div class="info-icon">🕒</div><div class="info-text">Evening Batch<br>7:30 – 9:30 PM IST</div></div>
+            <div class="info-item"><div class="info-icon">📍</div><div class="info-text">Online Platform<br>Zoom / Google Meet</div></div>
+        </div>
+        
+        <div class="content">
+            <div class="curriculum-grid">
+                <div class="curriculum-block">
+                    <div class="curriculum-header">QGIS BASICS (01 Oct – 07 Oct)</div>
+                    <div class="day-item"><div class="day-number">DAY 01</div><div class="day-content"><div class="day-date">(01.10.25)</div><div class="day-topic">Introduction to QGIS, Interface, Installation, Plugins</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 02</div><div class="day-content"><div class="day-date">(02.10.25)</div><div class="day-topic">Coordinate Reference Systems and Map Projections</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 03</div><div class="day-content"><div class="day-date">(03.10.25)</div><div class="day-topic">Importing & Managing Vector, Raster, and CSV Data</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 04</div><div class="day-content"><div class="day-date">(04.10.25)</div><div class="day-topic">Georeferencing & On-Screen Digitizing</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 05</div><div class="day-content"><div class="day-date">(05.10.25)</div><div class="day-topic">Styling, Labelling, and Map Layout in Print Composer</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 06</div><div class="day-content"><div class="day-date">(06.10.25)</div><div class="day-topic">Attribute Table Operations and Field Calculator</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 07</div><div class="day-content"><div class="day-date">(07.10.25)</div><div class="day-topic">Basic Spatial Queries and Vector Tools</div></div></div>
+                </div>
+                
+                <div class="curriculum-block">
+                    <div class="curriculum-header">QGIS ADVANCED (08 Oct – 15 Oct)</div>
+                    <div class="day-item"><div class="day-number">DAY 01</div><div class="day-content"><div class="day-date">(08.10.25)</div><div class="day-topic">Model Builder (Graphical Modeler) & Processing Toolbox</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 02</div><div class="day-content"><div class="day-date">(09.10.25)</div><div class="day-topic">Raster Analysis: NDVI, NDWI, and Reclassification</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 03</div><div class="day-content"><div class="day-date">(10.10.25)</div><div class="day-topic">Spatial Analysis and Buffering Techniques</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 04</div><div class="day-content"><div class="day-date">(11.10.25)</div><div class="day-topic">Hydrology and Terrain Analysis using DEMs</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 05</div><div class="day-content"><div class="day-date">(12.10.25)</div><div class="day-topic">Suitability Modelling & Hotspot Analysis</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 06</div><div class="day-content"><div class="day-date">(13.10.25)</div><div class="day-topic">Plugins: Semi-Automatic Classification, QuickMapServices</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 07</div><div class="day-content"><div class="day-date">(14.10.25)</div><div class="day-topic">3D Visualization, Web Mapping (QGIS2Web)</div></div></div>
+                    <div class="day-item"><div class="day-number">DAY 08</div><div class="day-content"><div class="day-date">(15.10.25)</div><div class="day-topic">Case Studies, Mini Projects & Discussions</div></div></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">🎯 Course Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-item"><span class="checkmark">✔</span><span>Certificates</span></div>
+                    <div class="resource-item"><span class="checkmark">✔</span><span>Hands-on training materials</span></div>
+                    <div class="resource-item"><span class="checkmark">✔</span><span>WhatsApp support group</span></div>
+                    <div class="resource-item"><span class="checkmark">✔</span><span>Session recordings</span></div>
+                    <div class="resource-item"><span class="checkmark">✔</span><span>Live Q&A + Mentorship</span></div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2 class="section-title">💰 Course Fees</h2>
+                <div class="pricing-grid">
+                    <div class="price-card"><div class="price-title">Basics Only</div><div class="price-amount">₹1000</div><div class="price-original">₹1200 Regular Price</div></div>
+                    <div class="price-card"><div class="price-title">Advanced Only</div><div class="price-amount">₹1300</div><div class="price-original">₹1500 Regular Price</div></div>
+                    <div class="price-card featured"><div class="price-title">Both (Basics + Advanced)</div><div class="price-amount">₹2000</div><div class="price-original">₹2500 Regular Price</div></div>
+                </div>
+                <div class="early-bird">📌 Early Bird Registration Ends: 25 Sept 2025</div>
+            </div>
+            
+            <div class="registration">
+                <h3>📲 Register Now</h3>
+                <div class="qr-placeholder">QR CODE<br>SCAN HERE</div>
+                <div class="contact-info">
+                    <div class="contact-item"><span>👉</span><span>Fill the form: [Insert Form Link Here]</span></div>
+                    <div class="contact-item"><span>📞</span><span>Contact: +91 7012134083</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
